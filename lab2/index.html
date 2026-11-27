@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8" />
+    <title>Toronto Tennis After Work</title>
+
+    <!-- Load MapLibre's stylesheet (CSS). Its code (JavaScript) is loaded below, in the script. -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.15.0/dist/maplibre-gl.css"
+    />
+  </head>
+
+  <body>
+    <!-- The web map will go in this div element. -->
+    <div id="mapid" style="width: 600px; height: 400px;"></div>
+
+    <!-- Two buttons and a text box below the map. The buttons do nothing until JavaScript listens to them. -->
+    <div id="controls" style="margin: 15px;">
+      <button id="showAllTreesButton">Show All Courts</button>
+
+      <span style="display: inline-block; width: 30px;"></span>
+      <input type="text" id="highlightTreesTextEntry" placeholder="Type Yes or No">
+      <button id="highlightTreesButton">Filter by Lights</button>
+    </div>
+
+    <script type="module">
+      // Load MapLibre's code (JavaScript). Version 6 is loaded as a module, with import.
+      import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.15.0/dist/maplibre-gl.mjs';
+
+      // Make a map with new maplibregl.Map(), and keep it in the variable map.
+      const map = new maplibregl.Map({
+        container: 'mapid',                  // the id of the div above
+        center: [-79.51, 43.68],    // [longitude, latitude] in Toronto
+zoom: 11,
+        style: 'https://tiles.openfreemap.org/styles/positron'   // a ready-made style from OpenFreeMap
+      });
+
+      // A module keeps its names to itself. This line lets you type map in the console under the code.
+      window.map = map;
+
+// Toronto tennis court data saved in this sketch.
+const url = './tennis.json';
+
+      // Paint properties set how the layer draws each circle.
+      // They are kept in a variable, treeMarkerPaint.
+
+      const treeMarkerPaint = {
+        // A zoom expression: the radius depends on the map's zoom (as in Trees 8).
+       'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 4, 17, 8],
+        // A data-driven expression: the colour depends on each tree's NATIVE_TREE value.
+        // '1' gives green. '0' gives purple. Any other value, or no value, gives grey.
+       'circle-color': ['match', ['get', 'Lights'],
+                 'Yes', '#1b7837',
+                 'No', '#999999',
+                 '#999999'],
+        'circle-opacity': 0.6
+      };
+
+      // Show the name of the tennis location that was clicked.
+function onEachTree(e) {
+  const court = e.features[0].properties;
+
+  if (court.Name) {
+    const popup = new maplibregl.Popup();
+    popup.setLngLat(e.lngLat);
+ popup.setText(
+  court.Name +
+  ' | Lights: ' + court.Lights +
+  ' | Number of courts: ' + court.Courts
+);
+    popup.addTo(map);
+  }
+}
+
+      // addTrees adds the source, the layer and the click listener. In Trees 9, this code was inside map.on('load', …).
+      function addTrees() {
+        // If the trees are already on the map, stop here.
+        // MapLibre cannot add a second source with the same name.
+        if (map.getSource('trees')) {
+          return;   // don't add trees twice
+        }
+
+        // A source holds the data. data: is the raw URL, so MapLibre fetches the file itself.
+        // The trees appear when the whole file has arrived. Meanwhile, the browser goes on to map.addLayer() straight away.
+        // attribution is the credit in the map's corner.
+        map.addSource('trees', {
+          type: 'geojson',
+          data: url,
+          attribution: 'Tennis Courts Facilities: City of Toronto'
+        });
+
+        // A layer says how to draw a source: here, a circle for each tree.
+        // source: 'trees' is the name that addSource gave the source above.
+        map.addLayer({
+          id: 'trees-circles',
+          type: 'circle',
+          source: 'trees',
+          paint: treeMarkerPaint
+        });
+
+        // When a circle of the layer 'trees-circles' is clicked, MapLibre runs onEachTree.
+        // Write onEachTree without (). MapLibre runs it later, once for each click.
+        map.on('click', 'trees-circles', onEachTree);
+      }
+
+      // Show All Trees: draw every tree.
+      function showAllTrees() {
+        addTrees();
+        // A filter of null means no filter: every tree is drawn.
+        map.setFilter('trees-circles', null);
+      }
+
+      // Highlight: draw only the trees whose TAXA contains the text in the box.
+      function highlightTrees() {
+        addTrees();
+        // .value is the text that is in the box when the button is clicked.
+        const textEntry = document.getElementById('highlightTreesTextEntry');
+        const taxaToHighlight = textEntry.value;
+        if (taxaToHighlight === '') {
+          showAllTrees();
+          return;
+        }
+        // A filter is an expression. MapLibre checks it for each tree and draws the tree only if it is true.
+        // ['in', text, ['get', 'TAXA']] is true when the text appears in the tree's TAXA.
+        map.setFilter('trees-circles', ['in', taxaToHighlight, ['get', 'Lights']]);
+      }
+
+      // Listen to the buttons only after the map's style has loaded.
+      map.on('load', function () {
+        // Two listeners: each button runs its own function when it is clicked.
+        // Write the function names without (). The browser runs them later, once for each click.
+        const showAllButton = document.getElementById('showAllTreesButton');
+        showAllButton.addEventListener('click', showAllTrees);
+        const highlightButton = document.getElementById('highlightTreesButton');
+        highlightButton.addEventListener('click', highlightTrees);
+      });
+    </script>
+  </body>
+  <h1>Toronto Tennis After Work</h1>
+<p>Explore tennis locations listed as having lights.</p>
+<p>Green = lights. Grey = no lights or missing information.</p>
+<p>Click Show All Courts to begin. Type Yes or No, then click
+Filter by Lights. Click a dot to see its name.</p>
+<p>The map includes public and club locations.</p>
+</html>
