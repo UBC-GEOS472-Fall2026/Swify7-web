@@ -11,10 +11,6 @@ An interactive MapLibre map
 
 `https://camas.geog.ubc.ca/local-llm/u/2026-472-01/site/Lab3/index.html`
 
-**Drag the slider.** The coloured line is the city's edge in that year; a faint grey 1818
-line stays fixed so the widening gap *is* the moving shoreline. The line's colour runs on a
-single land-ochre → lake-teal ramp tied to the legend, so colour always means "when".
-
 ## What I learned
 
 I learned that Toronto's shoreline moved south over time. is real and various other things.
