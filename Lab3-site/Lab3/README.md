@@ -17,7 +17,7 @@ The sources also appear to contain different kinds of information. Earlier maps 
 
 The slider helped me examine these differences in the same place. Seeing the dates together raised questions about both the changing waterfront and the changing purposes of the maps used to represent it.
 
-![1910 — the Goad fire atlas maps buildings, and the caption says so](figures/1910.png)
+<img width="1256" height="917" alt="image" src="https://github.com/user-attachments/assets/ac2921c6-f8c5-4046-9220-254b64442e37" />
 
 ## Why certain things are not on the map
 I considered including an estimate of the hectares of lake filled in. The LLM’s analysis found many small polygons and interpreted them as building or block footprints. Their combined area would therefore be an unreliable measure of land reclamation. That interpretation would need checking against the original source documentation.
