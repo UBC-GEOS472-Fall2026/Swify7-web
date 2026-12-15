@@ -25,6 +25,7 @@ helped me see how Toronto’s waterfront extended into Lake Ontario. The modern 
 The sources also appear to contain different kinds of information. Earlier maps show waterfront features, while later Goad atlas linework includes buildings and extends inland. This matters because the total length of those lines cannot consistently represent shoreline length. The captions therefore describe the Goad years as map linework.
 
 The slider helped me examine these differences in the same place. Seeing the dates together raised questions about both the changing waterfront and the changing purposes of the maps used to represent it.
+
 ![1910 — the Goad fire atlas maps buildings, and the caption says so](figures/1910.png)
 
 The relational core is **time**: twelve surveys read together as one continuous retreat of
@@ -60,7 +61,7 @@ The JavaScript gives the selected year a stronger line and keeps earlier years f
 
 The data use longitude and latitude coordinates, and MapLibre displays them in Web Mercator. The decision log reports that measurements were calculated in a projected coordinate system. The exact projection and measurement procedure should be checked before relying on those figures.
 
-## Limitations / what I could not verify
+## Limitations 
 
 The dataset covers Toronto’s central harbour and ends in 1910. It provides a limited view of waterfront change and does not cover the full history of the Port Lands, Toronto Islands or Leslie Street Spit.
 
@@ -70,13 +71,13 @@ Differences between years may reflect changes in map coverage, purpose, surveyin
 
 ## Data credits
 
-City of Toronto Open Data — **"Heritage Shoreline Evolution"** (Open Government Licence –
+City of Toronto Open Data - **"Heritage Shoreline Evolution"** (Open Government Licence -
 Toronto) · Basemap © OpenFreeMap (© OpenStreetMap contributors, © OpenMapTiles). Credits are
 shown in the map's attribution control and in the on-page credits line.
 
 ## On my use of the LLM
 
-I drove this with an LLM and let it **keep its own decision log** — [`decision-log.md`](decision-log.md)
+I drove this with an LLM and let it **keep its own decision log** [`decision-log.md`](decision-log.md)
 records each choice and *what was checked before making it*, which is what turned two plausible
 but wrong ideas into the honest version above.
 
