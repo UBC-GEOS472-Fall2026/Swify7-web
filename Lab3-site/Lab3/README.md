@@ -6,7 +6,7 @@ An interactive MapLibre map
 
 ## The Map
 
-https://Swify7.github.io/Lab3/index.html
+https://ubc-geos472-fall2026.github.io/Swify7-web/Lab3-site/Lab3/index.html
 
 ## What I learned
 
