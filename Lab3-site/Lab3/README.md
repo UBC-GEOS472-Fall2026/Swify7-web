@@ -19,10 +19,6 @@ The slider helped me examine these differences in the same place. Seeing the dat
 
 ![1910 — the Goad fire atlas maps buildings, and the caption says so](figures/1910.png)
 
-The relational core is **time**: twelve surveys read together as one continuous retreat of
-the lake, legible city-wide at the default zoom and still meaningful zoomed to a single
-wharf (line weight and detail scale with zoom).
-
 ## Why certain things are not on the map
 I considered including an estimate of the hectares of lake filled in. The LLM’s analysis found many small polygons and interpreted them as building or block footprints. Their combined area would therefore be an unreliable measure of land reclamation. That interpretation would need checking against the original source documentation.
 
