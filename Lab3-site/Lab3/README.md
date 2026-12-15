@@ -1,4 +1,4 @@
-# Toronto's Moving Shoreline, 1818–1910
+# Toronto's Moving Shoreline, 1818-1910
 
 An interactive MapLibre map: twelve dated surveys of Toronto's harbour stacked on a time
 slider, so you watch the city's edge get built out into the lake *as each source map
