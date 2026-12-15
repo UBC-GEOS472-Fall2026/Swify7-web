@@ -20,19 +20,11 @@ single land-ochre → lake-teal ramp tied to the legend, so colour always means 
 ## What I learned
 
 I learned that Toronto's shoreline moved south over time. is real and various other things.
+helped me see how Toronto’s waterfront extended into Lake Ontario. The modern shoreline provides a reference for locating the historical maps. Differences between the lines suggest waterfront change, although they also reflect differences in the original maps and how they were digitized.
 
-1. **The basemap** OpenFreeMap's water body is *today's* shoreline.
-   Every historical line sits north of it, so the pale gap between a survey and the modern
-   water is exactly the land that has since been filled. A "reclamation"
-   layer was not needed.
+The sources also appear to contain different kinds of information. Earlier maps show waterfront features, while later Goad atlas linework includes buildings and extends inland. This matters because the total length of those lines cannot consistently represent shoreline length. The captions therefore describe the Goad years as map linework.
 
-2. **The data are two different map types, sliders help with the visibility.**
-   1818-1858 (Phillpotts → Boulton) are **shoreline surveys**: sparse strokes on the water's
-   edge. 1884–1910 (Goad) are a **fire insurance atlas**: it maps *buildings*, so its teal
-   linework spreads inland. A naive "km of shoreline per year" chart would quietly lie about
-   the Goad years. So the caption changes wording by year-type, see 1910, which admits it
-   counts "km of map linework", not shoreline.
-
+The slider helped me examine these differences in the same place. Seeing the dates together raised questions about both the changing waterfront and the changing purposes of the maps used to represent it.
 ![1910 — the Goad fire atlas maps buildings, and the caption says so](figures/1910.png)
 
 The relational core is **time**: twelve surveys read together as one continuous retreat of
@@ -40,16 +32,9 @@ the lake, legible city-wide at the default zoom and still meaningful zoomed to a
 wharf (line weight and detail scale with zoom).
 
 ## Why certain things are not on the map
+I considered including an estimate of the hectares of lake filled in. The LLM’s analysis found many small polygons and interpreted them as building or block footprints. Their combined area would therefore be an unreliable measure of land reclamation. That interpretation would need checking against the original source documentation.
 
-- **"Hectares of lake filled in."** The polygon file looks like reclaimed land but is not:
-  87–100 % of each year's polygons are house-sized (median 90–500 m²). They are **building
-  footprints**, so their summed area measures developed land, not new lake. Summing them
-  would have printed a confident, false number.
-- **One "official" shoreline per year.** Deriving a single advancing line (southern-most
-  point per longitude column) produced non-monotone "retreat then advance" and got hijacked
-  by wharf fingers, the Don delta, and the Toronto Islands barrier. Any such line would be
-  invented precision, so the map instead shows each survey unaltered. All 2,143 line
-  features ship to the browser; none are filtered out.
+I also considered creating one shoreline for each year by selecting the southernmost points. The attempted method produced inconsistent results because features such as wharves, islands and the Don River mouth affected which points were selected. I kept the supplied linework instead. The combined dataset contains 2,143 features, which the slider displays according to their year.
 
 ## Files
 
@@ -69,37 +54,19 @@ work/                      analysis scripts, overlays, mapshot shots
 
 ## How it's built
 
-- **Basemap — the altered style (done in Maputnik):** I started from OpenFreeMap **Positron**
-  (keyless, no token; the palest OSM style) and recoloured its own layers in the Maputnik
-  editor, then exported `style.json`. The rule: *every context colour stays paler and less
-  saturated than the shoreline ramp*, so the subject always wins. Key changes — ground to a
-  warm paper white `#f7f4ee`, **water to a soft slate-blue `#c9dbe2`** (today's shoreline is
-  doing analytic work, so it should read as "lake" yet stay paler than the 1910 teal), park/wood
-  to barely-there sage, buildings/land-use to a faint warm tint, admin boundaries dimmed;
-  roads/railways/waterway left alone (restraint). Sprite/glyphs stay absolute OpenFreeMap URLs,
-  so labels render unchanged from the site.
-- **Subject styling (in code):** a white glow under, and a slight vertical offset on, the
-  current-year line lift it off the faint accumulated context; line width uses a zoom
-  expression (≈1.6 px at z11 → 6 px at z16) so it stays legible at every scale. The map colour
-  and the legend ramp are generated from the **same colour array**, so they can never drift
-  apart. (The time logic — cumulative filters, per-year captions — lives in JS, not Maputnik;
-  Maputnik handled the basemap palette, the code handles the relation.)
-- **Deep link:** `index.html?year=1910` opens on that frame (also how a chosen frame is shared).
-- **Projection:** data is WGS84 / CRS84, rendered in Web Mercator; all length/area numbers
-  quoted in the log were measured in an equal-area projected CRS, never in degrees.
+I started with OpenFreeMap’s Positron basemap and adjusted its colours in Maputnik. I chose a pale background, light blue water and subdued land features so the historical linework would be easier to see. Two intended colour changes that did not save through Maputnik were applied directly to the exported style file, as recorded in the decision log.
+
+The JavaScript gives the selected year a stronger line and keeps earlier years faintly visible. Line width changes with zoom. The line colours and legend use the same colour list to keep their appearance consistent. The map also reads a year from the page address, so adding ?year=1910 opens the 1910 view.
+
+The data use longitude and latitude coordinates, and MapLibre displays them in Web Mercator. The decision log reports that measurements were calculated in a projected coordinate system. The exact projection and measurement procedure should be checked before relying on those figures.
 
 ## Limitations / what I could not verify
 
-- **Central harbour only, 1818–1910.** The one authoritative City dataset covers a 4.2 × 1.9
-  km strip and stops at 1910 — no Port Lands, Toronto Islands fill, or Leslie Street Spit.
-  I searched Toronto Open Data for other multi-year shoreline layers and found none, but did
-  **not** check Toronto Public Library, TRCA, or Library and Archives Canada, so I make no
-  claim that none exists.
-- **"Source + year"** is the City's own reading of the `LAYER` field; I could not independently
-  confirm each map's date against the map collection.
-- **Survey vs fire-atlas split** is my reading of the geometry (stroke length, inland spread,
-  feature counts) plus the Goad atlas's known purpose — well-supported, but a judgment, not a
-  data field.
+The dataset covers Toronto’s central harbour and ends in 1910. It provides a limited view of waterfront change and does not cover the full history of the Port Lands, Toronto Islands or Leslie Street Spit.
+
+The dates and source names were taken from the dataset’s layer information. They have not been independently checked against every original historical map. The distinction between shoreline surveys and fire atlas material is an interpretation recorded during development and needs further source checking.
+
+Differences between years may reflect changes in map coverage, purpose, surveying and digitization as well as changes on the ground. The space between historical linework and the modern shoreline should therefore be treated as a visual comparison. It has not been verified as an exact measure of reclaimed land.
 
 ## Data credits
 
@@ -113,23 +80,23 @@ I drove this with an LLM and let it **keep its own decision log** — [`decision
 records each choice and *what was checked before making it*, which is what turned two plausible
 but wrong ideas into the honest version above.
 
-**Where the LLM genuinely helped** was data triage, not just code. I gave it the dataset
+**Where the LLM helped** was data triage, not just code. I gave it the dataset
 expecting a city-wide shoreline and a "hectares reclaimed" number. Instead it measured the
 files (`ogrinfo`, shapely) and reported back that the extent was only 4 km, the polygons were
 building footprints, and a derived shoreline misbehaved. I reviewed each finding, and it's why
 the map shows surveys as-drawn rather than a fabricated summary.
 
-**The most important thing the LLM did was catch its own overclaim.** After rendering frames
+After rendering frames
 and *reading the screenshots back*, it noticed the 1910 "shoreline" was really a blob of
 Goad buildings and that its own caption ("km of shoreline drawn") was then dishonest for the
-fire-atlas years — and fixed the wording to name what each map actually is. I verified this by
+fire-atlas years and fixed the wording to name what each map actually is. I verified this by
 re-rendering the fire-atlas frame and confirming the new caption.
 
-**Where I stayed in charge / where you should double-check it:** the LLM could not verify the
+The LLM could not verify the
 dates against the original map collection, and the survey-vs-atlas classification is its
-inference, not a fact in the data — both are flagged in *Limitations*. It also could not check
+inference, not a fact in the data, both are flagged in *Limitations*. It also could not check
 archives outside Toronto Open Data, so the "narrow" scope was partly forced by what was
 findable. The judgement calls worth a critical eye are exactly those two: *is the honest model
 (surveys as-drawn, no derived shoreline) the right call for the story you want?* and *should
 the fire-atlas years stay in the slider, or be separated from the true surveys?* Both are
-creative choices I made deliberately — the log shows the reasoning so you can overrule them.
+creative choices I made deliberately, the log shows the reasoning so you can overrule them.
