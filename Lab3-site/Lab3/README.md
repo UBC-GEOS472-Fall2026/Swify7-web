@@ -17,22 +17,20 @@ actually drew it*, nothing derived or invented.
 line stays fixed so the widening gap *is* the moving shoreline. The line's colour runs on a
 single land-ochre → lake-teal ramp tied to the legend, so colour always means "when".
 
-## The contribution — what you learn that you wouldn't expect
+## What I learned
 
-The obvious story ("the shoreline moved south") is real, but the map keeps surfacing
-**two surprises that changed what the map is allowed to claim**, and both are now built into
-it honestly:
+I learned that Toronto's shoreline moved south over time. is real and various other things.
 
-1. **The basemap tells half the story.** OpenFreeMap's water body is *today's* shoreline.
+1. **The basemap** OpenFreeMap's water body is *today's* shoreline.
    Every historical line sits north of it, so the pale gap between a survey and the modern
-   water is exactly the land that has since been filled. You don't need a "reclamation"
-   layer — the two shorelines in view are the measurement.
+   water is exactly the land that has since been filled. A "reclamation"
+   layer was not needed.
 
-2. **The data are two different *kinds* of map, and the slider makes that visible.**
-   1818–1858 (Phillpotts → Boulton) are **shoreline surveys**: sparse strokes on the water's
+2. **The data are two different map types, sliders help with the visibility.**
+   1818-1858 (Phillpotts → Boulton) are **shoreline surveys**: sparse strokes on the water's
    edge. 1884–1910 (Goad) are a **fire insurance atlas**: it maps *buildings*, so its teal
    linework spreads inland. A naive "km of shoreline per year" chart would quietly lie about
-   the Goad years. So the caption changes wording by year-type — see 1910, which admits it
+   the Goad years. So the caption changes wording by year-type, see 1910, which admits it
    counts "km of map linework", not shoreline.
 
 ![1910 — the Goad fire atlas maps buildings, and the caption says so](figures/1910.png)
@@ -41,7 +39,7 @@ The relational core is **time**: twelve surveys read together as one continuous 
 the lake, legible city-wide at the default zoom and still meaningful zoomed to a single
 wharf (line weight and detail scale with zoom).
 
-## Two metrics I rejected (and why they're not on the map)
+## Why certain things are not on the map
 
 - **"Hectares of lake filled in."** The polygon file looks like reclaimed land but is not:
   87–100 % of each year's polygons are house-sized (median 90–500 m²). They are **building
