@@ -1,0 +1,90 @@
+{
+ "epochs": [
+  {
+   "year": 1818,
+   "n": 18,
+   "len_km": 5.9,
+   "source": "Phillpotts",
+   "kind": "shoreline survey"
+  },
+  {
+   "year": 1827,
+   "n": 15,
+   "len_km": 8.7,
+   "source": "Chewett",
+   "kind": "shoreline survey"
+  },
+  {
+   "year": 1833,
+   "n": 32,
+   "len_km": 13.2,
+   "source": "Bonycastle",
+   "kind": "shoreline survey"
+  },
+  {
+   "year": 1842,
+   "n": 74,
+   "len_km": 14.4,
+   "source": "Cane",
+   "kind": "shoreline survey"
+  },
+  {
+   "year": 1851,
+   "n": 176,
+   "len_km": 23.7,
+   "source": "Dennis & Fleming",
+   "kind": "shoreline survey"
+  },
+  {
+   "year": 1858,
+   "n": 363,
+   "len_km": 31.3,
+   "source": "Boulton",
+   "kind": "shoreline survey"
+  },
+  {
+   "year": 1871,
+   "n": 22,
+   "len_km": 24.0,
+   "source": "Undated survey",
+   "kind": "survey"
+  },
+  {
+   "year": 1878,
+   "n": 82,
+   "len_km": 44.9,
+   "source": "Undated survey",
+   "kind": "survey"
+  },
+  {
+   "year": 1884,
+   "n": 460,
+   "len_km": 92.0,
+   "source": "Goad atlas",
+   "kind": "fire atlas"
+  },
+  {
+   "year": 1893,
+   "n": 274,
+   "len_km": 48.5,
+   "source": "Goad atlas",
+   "kind": "fire atlas"
+  },
+  {
+   "year": 1903,
+   "n": 295,
+   "len_km": 49.4,
+   "source": "Goad atlas",
+   "kind": "fire atlas"
+  },
+  {
+   "year": 1910,
+   "n": 332,
+   "len_km": 58.2,
+   "source": "Goad atlas",
+   "kind": "fire atlas"
+  }
+ ],
+ "licence": "Open Government Licence - Toronto",
+ "source": "City of Toronto Open Data, “Heritage Shoreline Evolution”"
+}

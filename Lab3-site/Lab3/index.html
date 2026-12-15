@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toronto's Moving Shoreline, 1818–1910</title>
+  <!-- MapLibre stylesheet, pinned version (v6 has no maplibre-gl.js, only the module) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.19.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Title / caption: the moving-shoreline story and the current year's source -->
+  <div id="panel" class="panel">
+    <h1>Toronto's Moving Shoreline</h1>
+    <p class="sub">How the harbour's edge was built out into the lake, 1818&ndash;1910,
+      as each survey map drew it.</p>
+    <div class="year-row">
+      <span id="bigYear">1818</span>
+      <span id="srcLine" class="src"></span>
+    </div>
+    <input id="slider" type="range" min="0" max="11" step="1" value="0" aria-label="year">
+    <div class="ticks"><span>1818</span><span>1910</span></div>
+    <p class="hint">Drag the slider. <b>Coloured line</b> = the city's edge as that year's map drew it.
+      <b>Faint grey</b> = the 1818 shore, held fixed so the gap opens as the city fills the lake.
+      Early years are shoreline surveys; 1884&ndash;1910 are the Goad fire atlas, which also maps buildings.</p>
+  </div>
+
+  <!-- Time-ramp legend + stats -->
+  <div id="legend" class="legend">
+    <div class="legend-title">Shoreline by year</div>
+    <div id="ramp" class="ramp"></div>
+    <div class="ramp-ticks"><span>1818</span><span>1910</span></div>
+    <div id="stat" class="stat"></div>
+  </div>
+
+  <div id="credits" class="credits"></div>
+
+  <!-- MapLibre 6 loaded as a module -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

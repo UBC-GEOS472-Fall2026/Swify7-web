@@ -1,0 +1,46 @@
+/* Toronto's Moving Shoreline - quiet UI so the coloured shoreline stays the subject. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+#map { position: absolute; inset: 0; }
+
+.panel {
+  position: absolute; top: 14px; left: 14px; width: 300px; max-width: calc(100% - 28px);
+  background: rgba(250, 250, 249, 0.92); backdrop-filter: blur(3px);
+  border: 1px solid #e3e0da; border-radius: 12px; padding: 14px 16px 12px;
+  box-shadow: 0 4px 18px rgba(30, 30, 40, 0.12); color: #2b2b2b;
+}
+.panel h1 { font-size: 19px; margin: 0 0 2px; letter-spacing: 0.2px; }
+.panel .sub { font-size: 12px; line-height: 1.4; margin: 0 0 10px; color: #56544f; }
+.year-row { display: flex; align-items: baseline; gap: 10px; }
+#bigYear { font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+#srcLine { font-size: 12.5px; color: #4a4844; }
+#srcLine .kind { color: #9a968f; font-style: italic; }
+
+#slider { width: 100%; margin: 12px 0 2px; accent-color: #0bc3b8; height: 4px; cursor: pointer; }
+.ticks { display: flex; justify-content: space-between; font-size: 11px; color: #8b877f; }
+.hint { font-size: 11px; line-height: 1.45; color: #6a675f; margin: 10px 0 0; }
+
+.legend {
+  position: absolute; bottom: 26px; left: 14px; width: 232px;
+  background: rgba(250, 250, 249, 0.92); backdrop-filter: blur(3px);
+  border: 1px solid #e3e0da; border-radius: 12px; padding: 10px 12px;
+  box-shadow: 0 4px 18px rgba(30, 30, 40, 0.12); color: #2b2b2b;
+}
+.legend-title { font-size: 11px; font-weight: 600; color: #56544f; margin-bottom: 6px; }
+.ramp { height: 10px; border-radius: 5px; }
+.ramp-ticks { display: flex; justify-content: space-between; font-size: 10px; color: #8b877f; margin-top: 3px; }
+.stat { font-size: 11.5px; color: #4a4844; margin-top: 8px; }
+.stat b { font-variant-numeric: tabular-nums; }
+.stat .note { font-size: 10.5px; color: #9a968f; font-style: italic; }
+
+.credits {
+  position: absolute; bottom: 6px; left: 14px; right: 120px; font-size: 10px;
+  color: #7a766e; background: rgba(250,250,249,0.7); padding: 2px 6px; border-radius: 5px;
+  width: fit-content; max-width: calc(100% - 140px);
+}
+.maplibregl-ctrl-attrib { font-size: 10px; }
+
+@media (max-width: 560px) {
+  .panel { width: calc(100% - 28px); }
+  .legend { display: none; }
+}
