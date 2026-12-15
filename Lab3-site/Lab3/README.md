@@ -9,7 +9,7 @@ actually drew it*, nothing derived or invented.
 ## Open the map
 
 **→ Working map:** _replace this line with your GitHub Pages URL_, e.g.
-`https://<yourname>.github.io/<repo>/Lab3/index.html`.
+`https://Swify7.github.io/Lab3/index.html`.
 
 Preview it here before you push:
 `https://camas.geog.ubc.ca/local-llm/u/2026-472-01/site/Lab3/index.html`
