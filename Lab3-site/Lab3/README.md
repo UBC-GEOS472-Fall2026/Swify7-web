@@ -6,7 +6,7 @@ An interactive MapLibre map
 
 ## The Map
 
-**→ Working map:** 
+** Working map:** 
 `https://Swify7.github.io/Lab3/index.html`.
 
 `https://camas.geog.ubc.ca/local-llm/u/2026-472-01/site/Lab3/index.html`
