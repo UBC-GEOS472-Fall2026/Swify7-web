@@ -6,7 +6,7 @@ An interactive MapLibre map
 
 ## The Map
 
-`https://Swify7.github.io/Lab3/index.html`.
+https://Swify7.github.io/Lab3/index.html
 
 ## What I learned
 
